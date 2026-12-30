@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Para Mari · Cierre 2026</title>
+  <title>Para Mari · 2026</title>
   <!-- Tipografías editoriales cálidas estilo revista/scrapbook con fallbacks elegantes -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1776,101 +1776,176 @@
     /* ============================================================
        13. SOBRE FINAL 3D EN AZUL HIELO CON LACRE VERDE SALVIA
        ============================================================ */
+    @keyframes sealPulse {
+      0%, 100% { box-shadow: 0 10px 22px rgba(91, 147, 112, 0.36), 0 0 0 0 rgba(142, 193, 161, 0.45); }
+      50% { box-shadow: 0 12px 26px rgba(91, 147, 112, 0.48), 0 0 0 10px rgba(142, 193, 161, 0); }
+    }
     .envelope-stage {
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 18px 0 8px;
+      padding: 20px 0 12px;
     }
     .envelope-wrap {
       position: relative;
-      width: min(370px, 92vw);
-      height: 248px;
-      margin-top: 132px;
-      perspective: 1100px;
+      width: min(390px, 92vw);
+      height: 258px;
+      margin-top: 152px;
+      perspective: 1200px;
       cursor: pointer;
+      transition: transform 0.3s var(--ease-spring);
+    }
+    .envelope-wrap:not(.open):hover {
+      transform: translateY(-4px);
     }
     .envelope-back {
       position: absolute;
       inset: 0;
-      border-radius: 16px;
-      background: #B8D2EC;
-      box-shadow: var(--shadow-polaroid);
+      border-radius: 18px;
+      background-color: #B8D2EC;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.16) 0px,
+        rgba(255, 255, 255, 0.16) 6px,
+        transparent 6px,
+        transparent 14px
+      );
+      border: 1.5px solid rgba(91, 146, 201, 0.28);
+      box-shadow: 0 22px 40px -16px rgba(37, 52, 71, 0.28), 0 6px 14px -6px rgba(91, 146, 201, 0.18);
     }
     .envelope-letter {
       position: absolute;
-      left: 14px;
-      right: 14px;
-      bottom: 12px;
-      height: 224px;
-      background: var(--cream);
-      border-radius: 14px;
-      padding: 20px 18px;
-      border: 1.5px solid rgba(138, 184, 230, 0.36);
-      box-shadow: 0 8px 22px rgba(37, 52, 71, 0.14);
+      left: 16px;
+      right: 16px;
+      bottom: 14px;
+      height: 230px;
+      background-color: var(--cream);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 27px,
+        rgba(138, 184, 230, 0.16) 28px
+      );
+      border-radius: 16px;
+      padding: 22px 20px 24px;
+      border: 1.5px solid rgba(229, 194, 110, 0.55);
+      box-shadow: 0 10px 26px rgba(37, 52, 71, 0.16);
       z-index: 2;
-      transition: transform 0.85s var(--ease-spring), height 0.55s ease;
+      transition: transform 0.88s var(--ease-spring), height 0.58s var(--ease-out-expo), box-shadow 0.4s ease;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
-      gap: 9px;
+      gap: 10px;
       text-align: center;
     }
     .envelope-wrap.open .envelope-letter {
-      transform: translateY(-150px);
-      height: 306px;
+      transform: translateY(-168px);
+      height: 326px;
       z-index: 5;
       overflow-y: auto;
+      box-shadow: 0 24px 44px -14px rgba(37, 52, 71, 0.26);
+    }
+    .letter-meta-stamp {
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      opacity: 0.9;
+      margin-bottom: 2px;
     }
     .letter-para {
       opacity: 0;
       transform: translateY(10px);
       transition: opacity 0.5s ease, transform 0.5s var(--ease-out-expo);
-      font-size: 13.5px;
-      line-height: 1.58;
+      font-size: 13.8px;
+      line-height: 1.62;
       color: var(--ink);
     }
     .letter-para.letter-head {
       font-family: var(--font-hand);
-      font-size: 27px;
+      font-size: 29px;
       color: var(--sky-deep);
       line-height: 1.1;
     }
     .letter-para.letter-sign {
       font-family: var(--font-hand);
-      font-size: 24px;
+      font-size: 25px;
       color: var(--sage-deep);
-      margin-top: 4px;
+      margin-top: 6px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(229, 194, 110, 0.55);
     }
     .envelope-wrap.open .letter-para { opacity: 1; transform: translateY(0); }
-    .envelope-wrap.open .letter-para:nth-child(2) { transition-delay: 0.28s; }
-    .envelope-wrap.open .letter-para:nth-child(3) { transition-delay: 0.54s; }
-    .envelope-wrap.open .letter-para:nth-child(4) { transition-delay: 0.80s; }
+    .envelope-wrap.open .letter-para:nth-child(2) { transition-delay: 0.26s; }
+    .envelope-wrap.open .letter-para:nth-child(3) { transition-delay: 0.48s; }
+    .envelope-wrap.open .letter-para:nth-child(4) { transition-delay: 0.70s; }
+    .envelope-wrap.open .letter-para:nth-child(5) { transition-delay: 0.92s; }
 
     .envelope-front {
       position: absolute;
       inset: 0;
-      border-radius: 16px;
+      border-radius: 18px;
       background: linear-gradient(155deg, var(--ice) 0%, #C6DCEF 100%);
       clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
       z-index: 3;
       pointer-events: none;
+      filter: drop-shadow(0 -2px 6px rgba(37, 52, 71, 0.08));
+    }
+    .envelope-postmark {
+      position: absolute;
+      bottom: 16px;
+      left: 18px;
+      font-family: var(--font-hand);
+      font-size: 16px;
+      color: rgba(37, 52, 71, 0.55);
+      z-index: 4;
+      pointer-events: none;
+      line-height: 1.05;
+      text-align: left;
+    }
+    .envelope-stamp {
+      position: absolute;
+      bottom: 16px;
+      right: 18px;
+      width: 46px;
+      height: 54px;
+      border-radius: 6px;
+      background: var(--cream);
+      border: 2px dashed rgba(91, 146, 201, 0.5);
+      z-index: 4;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      box-shadow: 0 3px 8px rgba(37, 52, 71, 0.08);
+    }
+    .envelope-stamp span {
+      font-family: var(--font-display);
+      font-size: 8px;
+      font-weight: 700;
+      color: var(--sky-deep);
+      letter-spacing: 0.04em;
     }
     .envelope-flap {
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      height: 140px;
-      background: linear-gradient(180deg, var(--sky) 0%, #B6D3EE 100%);
+      height: 146px;
+      background: linear-gradient(180deg, var(--sky) 0%, #B2D1ED 100%);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
       transition: transform 0.72s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.35s step-end;
       z-index: 4;
-      border-top-left-radius: 16px;
-      border-top-right-radius: 16px;
+      border-top-left-radius: 18px;
+      border-top-right-radius: 18px;
       pointer-events: none;
+      filter: drop-shadow(0 6px 10px rgba(37, 52, 71, 0.14));
     }
     .envelope-wrap.open .envelope-flap {
       transform: rotateX(180deg);
@@ -1878,15 +1953,15 @@
     }
     .wax-seal {
       position: absolute;
-      top: 98px;
+      top: 102px;
       left: 50%;
       transform: translateX(-50%);
-      width: 72px;
-      height: 72px;
+      width: 76px;
+      height: 76px;
       border-radius: 999px;
-      background: radial-gradient(circle at 30% 30%, var(--sage), var(--sage-deep));
-      border: 3px solid rgba(255, 255, 255, 0.60);
-      box-shadow: 0 10px 20px rgba(91, 147, 112, 0.38);
+      background: radial-gradient(circle at 30% 28%, #9ECBA9, var(--sage-deep));
+      border: 3px solid rgba(255, 255, 255, 0.68);
+      box-shadow: 0 10px 22px rgba(91, 147, 112, 0.40);
       z-index: 6;
       display: flex;
       flex-direction: column;
@@ -1896,58 +1971,65 @@
       font-family: var(--font-display);
       font-size: 10px;
       font-weight: 700;
+      letter-spacing: 0.04em;
       line-height: 1.05;
       pointer-events: none;
+      animation: sealPulse 2.6s ease-in-out infinite;
       transition: opacity 0.3s ease, transform 0.35s var(--ease-spring);
+    }
+    .wax-seal::after {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border-radius: 999px;
+      border: 1px dashed rgba(255, 255, 255, 0.55);
     }
     .envelope-wrap.open .wax-seal {
       opacity: 0;
-      transform: translateX(-50%) scale(0.5);
+      animation: none;
+      transform: translateX(-50%) scale(0.45);
+    }
+    .envelope-hint {
+      margin-top: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-soft);
     }
 
     /* ============================================================
-       14. REPRODUCTOR FLOTANTE, FOOTER Y DRAWER EDITOR (3 PESTAÑAS)
+       14. REPRODUCTOR LATERAL DE VINILO Y PLAYLIST DESPLEGABLE
        ============================================================ */
-    .site-footer {
-      text-align: center;
-      font-size: 13px;
-      color: var(--ink-soft);
-      padding: 16px 10px 0;
-      user-select: none;
+    @keyframes vinylSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
-    .site-footer strong { color: var(--sky-deep); }
 
-    /* Mini-reproductor flotante con disco de vinilo y playlist desplegable */
+    @keyframes eqBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 11px; }
+    }
+
     .music-dock {
       position: relative;
-      right: auto;
-      left: auto;
-      bottom: auto;
-      z-index: 48;
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 12px;
-      padding: 14px 12px 12px;
-      border-radius: 26px;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1.5px solid rgba(138, 184, 230, 0.42);
-      box-shadow: 0 18px 38px -16px rgba(37, 52, 71, 0.26);
       width: 100%;
-      max-height: calc(100vh - 110px);
+      max-height: calc(100vh - 140px);
       overflow-y: auto;
       scrollbar-width: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 14px 12px 14px;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(138, 184, 230, 0.40);
+      box-shadow: 0 18px 38px -16px rgba(37, 52, 71, 0.24);
       pointer-events: auto;
     }
+
     .music-dock::-webkit-scrollbar {
       display: none;
-    }
-    @media (min-width: 1024px) {
-      .music-dock {
-        background: rgba(255, 255, 255, 0.88);
-      }
     }
 
     .music-dock-head {
@@ -1958,12 +2040,13 @@
       padding: 0 4px 10px;
       border-bottom: 1.5px dashed rgba(138, 184, 230, 0.34);
     }
+
     .music-dock-brand {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      min-width: 0;
     }
+
     .music-dock-title {
       font-family: var(--font-hand);
       font-size: 22px;
@@ -1971,6 +2054,7 @@
       line-height: 1;
       color: var(--sky-deep);
     }
+
     .music-dock-close {
       width: 28px;
       height: 28px;
@@ -1984,70 +2068,65 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      flex-shrink: 0;
-    }
-    .music-dock-top {
-      display: flex;
-      align-items: center;
-      gap: 10px;
     }
 
-    @keyframes vinylSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
+    .music-dock-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
     }
+
+    /* Disco de vinilo giratorio con portada circular y aguja */
     .vinyl-stage {
       position: relative;
-      width: 56px;
-      height: 56px;
-      flex-shrink: 0;
-      margin-top: 0;
-      margin-bottom: 0;
+      width: 112px;
+      height: 112px;
       cursor: pointer;
+      user-select: none;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    @media (min-width: 1024px) {
-      .vinyl-stage {
-        width: 60px;
-        height: 60px;
-        margin-top: 0;
-      }
-    }
+
     .vinyl-disc {
       position: relative;
-      width: 100%;
-      height: 100%;
+      width: 104px;
+      height: 104px;
       border-radius: 999px;
       background:
         repeating-radial-gradient(
           circle at center,
-          #161F2A 0px,
-          #161F2A 1.6px,
-          #253447 2.4px,
-          #1B2635 3.2px
+          #1E293B 0px,
+          #1E293B 3px,
+          #283548 4px,
+          #1E293B 6px
         );
-      border: 2px solid #121A24;
-      box-shadow: 0 10px 20px -6px rgba(22, 31, 42, 0.45);
+      box-shadow: 0 12px 24px -10px rgba(37, 52, 71, 0.55), inset 0 0 0 2px rgba(255, 255, 255, 0.12);
       display: flex;
       align-items: center;
       justify-content: center;
       animation: vinylSpin 9s linear infinite;
       animation-play-state: paused;
     }
+
     .vinyl-stage.is-playing .vinyl-disc {
       animation-play-state: running;
     }
+
     .vinyl-art {
       position: relative;
-      width: 68%;
-      height: 68%;
+      width: 66px;
+      height: 66px;
       border-radius: 999px;
       overflow: hidden;
-      border: 1.5px solid rgba(229, 194, 110, 0.85);
-      background: #26324A;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      border: 2px solid rgba(255, 255, 255, 0.72);
+      background: #2A3852;
+      flex-shrink: 0;
     }
+
     .vinyl-art svg,
     .vinyl-art img {
       width: 100%;
@@ -2055,97 +2134,132 @@
       object-fit: cover;
       display: block;
     }
+
     .vinyl-hole {
       position: absolute;
-      width: 7px;
-      height: 7px;
+      width: 12px;
+      height: 12px;
       border-radius: 999px;
-      background: var(--cream);
-      border: 1.5px solid var(--gold-deep);
-      box-shadow: inset 0 1px 2px rgba(22, 31, 42, 0.35);
-      z-index: 2;
+      background: #F4F8FC;
+      border: 2px solid #253447;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
       pointer-events: none;
     }
+
     .vinyl-sheen {
       position: absolute;
-      inset: 0;
+      inset: 4px;
       border-radius: 999px;
-      background: conic-gradient(
-        from -35deg,
-        transparent 0deg,
-        rgba(255, 255, 255, 0.16) 28deg,
-        transparent 62deg,
-        transparent 180deg,
-        rgba(255, 255, 255, 0.12) 208deg,
-        transparent 240deg
-      );
+      background: conic-gradient(from 40deg, rgba(255, 255, 255, 0.18), transparent 22%, transparent 50%, rgba(255, 255, 255, 0.14) 68%, transparent 86%);
       pointer-events: none;
-      z-index: 3;
     }
+
     .vinyl-tonearm {
       position: absolute;
-      top: -5px;
-      right: -5px;
-      width: 24px;
-      height: 28px;
-      transform-origin: 18px 6px;
-      transform: rotate(-28deg);
+      top: -2px;
+      right: -2px;
+      width: 34px;
+      height: 38px;
+      transform-origin: 72% 18%;
+      transform: rotate(-16deg);
       transition: transform 0.45s var(--ease-spring);
       pointer-events: none;
-      z-index: 4;
-      filter: drop-shadow(0 2px 3px rgba(37, 52, 71, 0.28));
+      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.25));
     }
+
     .vinyl-stage.is-playing .vinyl-tonearm {
       transform: rotate(10deg);
     }
 
     .player-main {
-      flex: 1;
-      min-width: 0;
+      width: 100%;
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
+
     .player-top-row {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      min-width: 0;
+      gap: 8px;
+      text-align: left;
     }
+
     .player-titles {
       min-width: 0;
       flex: 1;
     }
+
     .player-title {
       display: block;
       font-family: var(--font-display);
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--ink);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      line-height: 1.15;
     }
+
     .player-subtitle {
       display: block;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 600;
       color: var(--ink-soft);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      line-height: 1.2;
-      margin-top: 1px;
     }
+
     .player-time {
-      font-size: 9.5px;
+      display: block;
+      text-align: center;
+      font-size: 10.5px;
       font-weight: 700;
       color: var(--sky-deep);
       font-variant-numeric: tabular-nums;
-      white-space: nowrap;
+    }
+
+    .playlist-btn {
+      position: relative;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(138, 184, 230, 0.36);
+      background: var(--ice);
+      color: var(--sky-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
       flex-shrink: 0;
+      transition: transform 0.2s var(--ease-spring), background 0.2s ease, color 0.2s ease;
+    }
+
+    .playlist-btn:hover,
+    .playlist-btn.open {
+      background: var(--sky-deep);
+      color: #FFFFFF;
+      border-color: var(--sky-deep);
+    }
+
+    .playlist-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--sage-deep);
+      color: #FFFFFF;
+      font-size: 9px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #FFFFFF;
     }
 
     .player-progress {
@@ -2154,231 +2268,168 @@
       width: 100%;
       height: 5px;
       border-radius: 999px;
-      background: linear-gradient(
-        90deg,
-        var(--sky-deep) 0%,
-        var(--peri-deep) var(--prog-pct, 0%),
-        rgba(138, 184, 230, 0.30) var(--prog-pct, 0%)
-      );
+      background: linear-gradient(90deg, var(--sky-deep) 0%, var(--sky-deep) var(--prog-pct, 0%), rgba(138, 184, 230, 0.26) var(--prog-pct, 0%));
       outline: none;
       cursor: pointer;
-      margin: 1px 0;
     }
+
     .player-progress::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 11px;
-      height: 11px;
+      width: 12px;
+      height: 12px;
       border-radius: 999px;
       background: #FFFFFF;
-      border: 2px solid var(--sky-deep);
-      box-shadow: 0 2px 5px rgba(37, 52, 71, 0.28);
-      transition: transform 0.15s ease;
-    }
-    .player-progress::-webkit-slider-thumb:hover { transform: scale(1.2); }
-    .player-progress::-moz-range-thumb {
-      width: 11px;
-      height: 11px;
-      border-radius: 999px;
-      background: #FFFFFF;
-      border: 2px solid var(--sky-deep);
-      box-shadow: 0 2px 5px rgba(37, 52, 71, 0.28);
+      border: 2.5px solid var(--sky-deep);
+      box-shadow: 0 2px 6px rgba(37, 52, 71, 0.24);
     }
 
     .player-controls-row {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-top: 4px;
+      gap: 9px;
     }
+
     .player-transport {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 5px;
+      justify-content: center;
+      gap: 10px;
     }
+
     .ctrl-btn {
-      width: 28px;
-      height: 28px;
+      width: 32px;
+      height: 32px;
       border-radius: 999px;
-      border: 1px solid rgba(138, 184, 230, 0.36);
+      border: 1.5px solid rgba(138, 184, 230, 0.34);
       background: var(--ice);
-      color: var(--ink);
+      color: var(--sky-deep);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      padding: 0;
-      transition: transform 0.18s var(--ease-spring), background 0.2s ease, color 0.2s ease;
+      transition: transform 0.2s var(--ease-spring), background 0.2s ease;
     }
+
     .ctrl-btn:hover {
-      background: #D8E8F8;
-      color: var(--sky-deep);
-      transform: translateY(-1px);
+      background: #DCEAF8;
+      transform: scale(1.06);
     }
-    .ctrl-btn:active { transform: scale(0.92); }
+
     .ctrl-btn.play-main {
-      width: 32px;
-      height: 32px;
+      width: 42px;
+      height: 42px;
       border: none;
       background: linear-gradient(135deg, var(--sky), var(--sky-deep));
       color: #FFFFFF;
-      box-shadow: 0 6px 14px -5px rgba(91, 146, 201, 0.60);
+      box-shadow: 0 8px 18px -8px rgba(91, 146, 201, 0.72);
     }
-    .ctrl-btn.play-main:hover {
-      background: linear-gradient(135deg, var(--sky), var(--peri-deep));
-      color: #FFFFFF;
-    }
+
     .player-vol-inline {
-      display: inline-flex;
+      width: 100%;
+      display: flex;
       align-items: center;
-      gap: 5px;
-      margin-left: auto;
+      gap: 7px;
+      padding: 0 4px;
     }
+
     .player-vol-inline input[type="range"] {
-      width: 54px;
+      flex: 1;
+      height: 4px;
       accent-color: var(--sky-deep);
       cursor: pointer;
     }
 
-    .playlist-btn {
-      position: relative;
-      width: 36px;
-      height: 36px;
-      border-radius: 14px;
-      border: 1.5px solid rgba(138, 184, 230, 0.42);
-      background: var(--ice);
-      color: var(--sky-deep);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: background 0.2s ease, transform 0.2s var(--ease-spring), color 0.2s ease;
-    }
-    .playlist-btn:hover,
-    .playlist-btn.open {
-      background: linear-gradient(135deg, var(--sky), var(--sky-deep));
-      color: #FFFFFF;
-      border-color: transparent;
-    }
-    .playlist-btn:active { transform: scale(0.94); }
-    .playlist-badge {
-      position: absolute;
-      top: -5px;
-      right: -5px;
-      min-width: 17px;
-      height: 17px;
-      padding: 0 4px;
-      border-radius: 999px;
-      background: var(--sage-deep);
-      color: #FFFFFF;
-      font-family: var(--font-display);
-      font-size: 9.5px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1.5px solid #FFFFFF;
+    /* Popover desplegable de la playlist dentro de la tarjeta */
+    .playlist-popover {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px;
+      border-radius: 18px;
+      background: var(--bg-paper);
+      border: 1.5px solid rgba(138, 184, 230, 0.32);
     }
 
-    /* Panel flotante de Playlist que se despliega hacia arriba */
-    .playlist-popover {
-      position: relative;
-      left: auto;
-      right: auto;
-      bottom: auto;
-      background: rgba(244, 248, 252, 0.96);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1.5px solid rgba(138, 184, 230, 0.40);
-      border-radius: 20px;
-      box-shadow: 0 14px 28px -16px rgba(37, 52, 71, 0.24);
-      overflow: hidden;
-      display: none;
-      opacity: 0;
-      transform: translateY(8px) scale(0.98);
-      transform-origin: top center;
-      pointer-events: none;
-      transition: opacity 0.24s ease, transform 0.28s var(--ease-spring);
-      z-index: 49;
-    }
     .playlist-popover.open {
-      display: block;
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      pointer-events: auto;
+      display: flex;
     }
+
     .pl-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 14px 10px;
-      background: linear-gradient(135deg, var(--ice), var(--cream));
-      border-bottom: 1px solid rgba(138, 184, 230, 0.28);
+      gap: 6px;
+      font-size: 11px;
     }
+
     .pl-header strong {
-      font-family: var(--font-display);
-      font-size: 13px;
-      color: var(--ink);
-    }
-    .pl-header span {
       display: block;
-      font-size: 10.5px;
+      font-family: var(--font-display);
+      font-size: 12px;
+      color: var(--sky-deep);
+    }
+
+    .pl-header span {
       color: var(--ink-soft);
+      font-size: 10px;
       font-weight: 600;
     }
+
     .pl-close-btn {
-      width: 26px;
-      height: 26px;
+      width: 22px;
+      height: 22px;
       border-radius: 999px;
-      border: 1px solid rgba(138, 184, 230, 0.38);
-      background: #FFFFFF;
-      color: var(--ink-soft);
-      font-size: 12px;
+      border: none;
+      background: var(--ice);
+      color: var(--sky-deep);
+      font-size: 10px;
+      font-weight: 700;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
+
     .pl-list {
-      max-height: 228px;
-      overflow-y: auto;
-      padding: 8px;
       display: flex;
       flex-direction: column;
       gap: 6px;
+      max-height: 168px;
+      overflow-y: auto;
     }
+
     .pl-item {
       width: 100%;
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 8px;
-      border-radius: 14px;
-      border: 1.5px solid transparent;
-      background: transparent;
-      cursor: pointer;
+      gap: 8px;
+      padding: 6px 7px;
+      border-radius: 12px;
+      border: 1px solid rgba(138, 184, 230, 0.24);
+      background: #FFFFFF;
       text-align: left;
+      cursor: pointer;
       transition: background 0.18s ease, border-color 0.18s ease;
     }
+
     .pl-item:hover {
-      background: var(--bg-paper);
+      background: var(--ice);
     }
+
     .pl-item.active {
       background: var(--ice);
-      border-color: rgba(91, 146, 201, 0.36);
+      border-color: var(--sky-deep);
     }
+
     .pl-thumb {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
       overflow: hidden;
       flex-shrink: 0;
-      border: 1px solid rgba(229, 194, 110, 0.55);
-      background: #26324A;
-      position: relative;
+      background: #2A3852;
     }
+
     .pl-thumb svg,
     .pl-thumb img {
       width: 100%;
@@ -2386,74 +2437,81 @@
       object-fit: cover;
       display: block;
     }
+
     .pl-meta {
       flex: 1;
       min-width: 0;
     }
+
     .pl-meta strong {
       display: block;
       font-family: var(--font-display);
-      font-size: 12.5px;
+      font-size: 11px;
       color: var(--ink);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
+
     .pl-meta span {
       display: block;
-      font-size: 10.5px;
+      font-size: 9.5px;
       color: var(--ink-soft);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
+
     .pl-right {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 10.5px;
+      gap: 4px;
+      font-size: 9.5px;
       font-weight: 700;
       color: var(--sky-deep);
       flex-shrink: 0;
     }
-    @keyframes eqBounce {
-      0%, 100% { height: 4px; }
-      50% { height: 13px; }
-    }
+
     .pl-eq {
       display: none;
       align-items: flex-end;
-      gap: 2px;
-      height: 14px;
+      gap: 1.5px;
+      height: 11px;
     }
-    .pl-item.active.playing .pl-eq { display: inline-flex; }
+
+    .pl-item.playing .pl-eq {
+      display: inline-flex;
+    }
+
     .pl-eq i {
-      width: 2.5px;
-      height: 6px;
-      border-radius: 99px;
+      display: block;
+      width: 2px;
+      height: 5px;
+      border-radius: 2px;
       background: var(--sky-deep);
-      animation: eqBounce 0.9s ease-in-out infinite;
+      animation: eqBounce 0.7s ease-in-out infinite;
     }
-    .pl-eq i:nth-child(2) { animation-delay: 0.2s; background: var(--sage-deep); }
-    .pl-eq i:nth-child(3) { animation-delay: 0.4s; background: var(--gold-deep); }
+
+    .pl-eq i:nth-child(2) { animation-delay: 0.18s; }
+    .pl-eq i:nth-child(3) { animation-delay: 0.36s; }
 
     .pl-footer {
-      padding: 10px 12px 12px;
-      border-top: 1px solid rgba(138, 184, 230, 0.26);
-      background: var(--bg-paper);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(138, 184, 230, 0.32);
     }
+
     .pl-vol-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 11px;
+      gap: 6px;
+      font-size: 10px;
       font-weight: 700;
       color: var(--ink-soft);
     }
+
     .pl-vol-row input[type="range"] {
       flex: 1;
       accent-color: var(--sky-deep);
@@ -2767,7 +2825,7 @@
         <span class="washi sky" style="top:-12px; left:32px; transform:rotate(-5deg);"></span>
         <span class="washi sage" style="top:-12px; right:32px; transform:rotate(5deg);"></span>
 
-        <span class="stamp-badge reveal-sticker" style="--from-rot:-3deg;">Edición especial · Cierre 2026</span>
+        <span class="stamp-badge reveal-sticker" style="--from-rot:-3deg;">Edición especial · 2026</span>
         <h1 class="hero-title reveal-fade-up" id="hero-title">Para Mari</h1>
         <p class="hero-sub reveal-fade-up" data-delay="90" id="hero-sub">
           Una revista digital hecha con calma para guardar nuestras risas de este 2026, los recuerdos en Polaroid, lo aprendido con honestidad y unas palabras sinceras rumbo al año que viene.
@@ -3095,9 +3153,9 @@
         <span class="washi sage" style="top:-12px; left:50%; transform:translateX(-50%) rotate(1.5deg);"></span>
 
         <div class="section-header" style="margin-bottom:6px;">
-          <span class="stamp-badge" style="border-color:var(--sage-deep); color:var(--sage-deep);">Cierre 2026</span>
+          <span class="stamp-badge" style="border-color:var(--sage-deep); color:var(--sage-deep);">Para ti</span>
           <h2 class="section-title">Un último sobre para ti</h2>
-          <p class="section-sub">Toca el sobre o el botón para abrir el sello y leer la carta de cierre.</p>
+          <p class="section-sub">Toca el sobre o el botón para abrir el sello y leer la carta final.</p>
         </div>
 
         <div class="envelope-stage">
@@ -3105,11 +3163,20 @@
             <div class="envelope-back"></div>
             <div class="envelope-letter" id="envelope-letter"></div>
             <div class="envelope-front"></div>
+            <div class="envelope-postmark">Para: Mari<br/><span style="font-size:12px; opacity:0.8;">2026</span></div>
+            <div class="envelope-stamp" aria-hidden="true">🦋<span>2026</span></div>
             <div class="envelope-flap"></div>
             <div class="wax-seal">
               <span>Abrir</span>
-              <span style="font-size:14px;">🌿</span>
+              <span style="font-size:15px;">🌿</span>
             </div>
+          </div>
+
+          <div style="margin-top:26px;">
+            <button type="button" class="btn-primary" id="envelope-btn">Abrir sobre ✉️</button>
+          </div>
+          <p class="envelope-hint" id="envelope-hint">Toca el sello de lacre para abrir la carta</p>
+        </div>
           </div>
 
           <div style="margin-top:26px;">
@@ -3120,7 +3187,7 @@
     </section>
 
     <footer class="site-footer" id="site-footer">
-      Hecho con calma para <strong>Mari</strong> · Cierre 2026 ✨
+      Hecho con calma para <strong>Mari</strong> · 2026 ✨
     </footer>
   </main>
 
@@ -3366,7 +3433,7 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'para_mari_2026_v10';
+      const STORAGE_KEY = 'para_mari_2026_v11';
 
       /* ---------- Datos por defecto (sin etiquetas de pareja ni rosas) ---------- */
       const DEFAULT_HERO_TITLE = 'Para Mari';
@@ -3486,9 +3553,10 @@
 
       const DEFAULT_ENVELOPE_PARAS = [
         'Querida Mari :3',
-        'Gracias por tomarte el momento de leer cada apartado de este cierre de 2026.',
-        'Valoro mucho todo lo que compartimos, nuestras risas y el aprendizaje honesto que deja este año.',
-        'Que el 2027 venga lleno de calma, metas cumplidas y días bonitos para ti. — Zaid'
+        'Gracias por tomarte un momento para ver esta pequeña sorpresa que preparé para ti.',
+        'Valoro muchísimo todo lo que compartimos: nuestras risas, las noches sin fin y cada instante que hizo especial este 2026. Todo aquí fue hecho con mucho amor y cada palabra escrita es completamente sincera.',
+        'Que el 2027 venga lleno de alegrías, metas cumplidas, días bonitos y, sobre todo… nuevos recuerdos a tu lado.',
+        'Con cariño, Zaid'
       ];
 
       function getDefaultState() {
@@ -5051,11 +5119,16 @@
         // Sobre final 3D
         const envelopeWrap = document.getElementById('envelope-wrap');
         const envelopeBtn = document.getElementById('envelope-btn');
+        const envelopeHint = document.getElementById('envelope-hint');
         function toggleEnvelope() {
           if (!envelopeWrap) return;
           const isOpen = envelopeWrap.classList.toggle('open');
           if (envelopeBtn) envelopeBtn.textContent = isOpen ? 'Cerrar sobre ✉️' : 'Abrir sobre ✉️';
-          if (isOpen) fireConfetti(envelopeWrap.getBoundingClientRect(), 65);
+          if (envelopeHint) envelopeHint.textContent = isOpen ? 'Toca el sobre o el botón para guardarla' : 'Toca el sello de lacre para abrir la carta';
+          if (isOpen) {
+            fireConfetti(envelopeWrap.getBoundingClientRect(), 65);
+            spawnBurst(envelopeWrap, ['🦋', '✨', '🌿', '🩵'], 10);
+          }
         }
         if (envelopeWrap) {
           envelopeWrap.addEventListener('click', toggleEnvelope);
