@@ -1011,33 +1011,6 @@
     </div>
   </div>
 
-  <!-- BOTÓN Y PANEL EDITAR -->
-  <button type="button" class="edit-fab" id="edit-fab">✏️ Editar</button>
-  <div class="drawer-backdrop" id="drawer-backdrop"></div>
-  <aside class="drawer" id="editor-drawer">
-    <div class="drawer-head">
-      <h3 style="font-size:18px; color:var(--sky-deep);">Editor de la revista</h3>
-      <button type="button" class="btn-soft" id="drawer-close-btn" style="min-height:34px; padding:0 12px; font-size:12px;">Cerrar ✕</button>
-    </div>
-    <div class="drawer-tabs">
-      <button type="button" class="drawer-tab-btn active" data-dpane="general">General</button>
-      <button type="button" class="drawer-tab-btn" data-dpane="perdon">Perdón y Poema</button>
-    </div>
-    <div class="drawer-pane active" id="dpane-general">
-      <div class="drawer-section"><label class="drawer-label">1. Agradecimiento</label><textarea class="drawer-textarea" id="ed-gratitude"></textarea></div>
-      <div class="drawer-section"><label class="drawer-label">2. ¿Cómo te conocí?</label><textarea class="drawer-textarea" id="ed-story"></textarea></div>
-      <div class="drawer-section"><label class="drawer-label">Carta del sobre final</label><textarea class="drawer-textarea" id="ed-envelope"></textarea></div>
-    </div>
-    <div class="drawer-pane" id="dpane-perdon">
-      <div class="drawer-section"><label class="drawer-label">4. Perdón</label><textarea class="drawer-textarea" id="ed-apology" style="min-height:140px;"></textarea></div>
-      <div class="drawer-section"><label class="drawer-label">Interludio: Poema</label><textarea class="drawer-textarea" id="ed-poem"></textarea></div>
-    </div>
-    <div style="display:flex; gap:8px;">
-      <button type="button" class="btn-primary" id="ed-save-btn" style="flex:1;">Guardar cambios</button>
-      <button type="button" class="btn-soft" id="ed-reset-btn">Restaurar</button>
-    </div>
-  </aside>
-
   <script>
     (() => {
       const STORAGE_KEY = 'para_mari_2026_final_v1';
