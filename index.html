@@ -697,6 +697,12 @@
       padding: 10px 18px; border-radius: 999px; background: rgba(37, 52, 71, 0.94);
       color: #FFFFFF; font-family: var(--font-display); font-size: 13px; font-weight: 600;
     }
+  
+    .sync-status { display: inline-flex; align-items: center; gap: 7px; margin-top: 12px; padding: 5px 12px; border-radius: 999px; background: var(--ice); border: 1px solid rgba(138, 184, 230, 0.34); font-size: 11.5px; font-weight: 700; color: var(--ink-soft); }
+    .sync-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--gold-deep); flex-shrink: 0; }
+    .sync-status.is-online { background: var(--sage-pale); border-color: rgba(91, 147, 112, 0.38); color: var(--sage-deep); }
+    .sync-status.is-online .sync-dot { background: var(--sage-deep); }
+    .sync-status.is-error { background: #FFF8E6; border-color: rgba(196, 155, 59, 0.45); color: #926E1E; }
   </style>
 </head>
 <body>
@@ -892,6 +898,10 @@
           <input type="text" id="new-plan-input" placeholder="Agrega una idea o deseo para 2027…" required />
           <button type="submit" class="btn-primary">+ Agregar</button>
         </form>
+        <div class="sync-status" id="plans-sync-status">
+          <span class="sync-dot" aria-hidden="true"></span>
+          <span class="sync-text">Conectando lista compartida…</span>
+        </div>
       </div>
     </section>
 
@@ -967,6 +977,7 @@
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     (() => {
       const STORAGE_KEY = 'para_mari_2026_final_v1';
@@ -1134,6 +1145,81 @@
         raf = parts.length ? requestAnimationFrame(stepC) : null;
       }
 
+      /* ---------- Metas 2027 compartidas (Supabase) ---------- */
+      const SUPABASE_URL = "https://pmvxctelpddqltirdgyt.supabase.co";
+      const SUPABASE_ANON_KEY = "sb_publishable_322xARKlfe1HcPbkKlmytg_hVpy0cKJ";
+      let db = null;
+
+      function setSyncStatus(label, cls) {
+        const el = document.getElementById('plans-sync-status');
+        el.className = 'sync-status' + (cls ? ' ' + cls : '');
+        el.querySelector('.sync-text').textContent = label;
+      }
+
+      function renderChecklist() {
+        document.getElementById('checklist-list').innerHTML = state.plans.map(p => `
+          <div class="check-row ${p.done?'done':''}"><input type="checkbox" ${p.done?'checked':''} data-pi="${esc(p.id)}" /><span>${esc(p.text)}</span><button type="button" class="check-del" data-di="${esc(p.id)}">✕</button></div>
+        `).join('');
+        document.querySelectorAll('[data-pi]').forEach(c => c.onchange = () => togglePlanShared(c.dataset.pi, c.checked));
+        document.querySelectorAll('[data-di]').forEach(b => b.onclick = () => deletePlanShared(b.dataset.di));
+      }
+
+      async function loadPlansFromCloud() {
+        if (!db) return;
+        const { data, error } = await db.from('planes_2027').select('id, text, done, created_at').order('created_at', { ascending: true });
+        if (error) { console.error(error); setSyncStatus('Sin conexión · mostrando copia local', 'is-error'); return; }
+        state.plans = data.map(r => ({ id: String(r.id), text: r.text, done: !!r.done }));
+        save(); renderChecklist();
+        setSyncStatus('Lista compartida en tiempo real', 'is-online');
+      }
+
+      async function addPlanShared(text, input) {
+        const plan = { id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7), text: text.slice(0, 120), done: false };
+        state.plans.push(plan); save(); renderChecklist(); toast('Idea agregada para 2027 ✨');
+        if (!db) return;
+        const { error } = await db.from('planes_2027').insert(plan);
+        if (error) {
+          console.error(error); toast('No se pudo guardar en la nube');
+          if (!input.value) input.value = text;
+          await loadPlansFromCloud();
+        }
+      }
+
+      async function togglePlanShared(id, done) {
+        const plan = state.plans.find(p => p.id === id);
+        if (!plan) return;
+        plan.done = done; save(); renderChecklist();
+        if (done) burst(22);
+        if (!db) return;
+        const { error } = await db.from('planes_2027').update({ done }).eq('id', id);
+        if (error) { console.error(error); toast('No se pudo sincronizar el cambio'); await loadPlansFromCloud(); }
+      }
+
+      async function deletePlanShared(id) {
+        state.plans = state.plans.filter(p => p.id !== id); save(); renderChecklist();
+        if (!db) return;
+        const { error } = await db.from('planes_2027').delete().eq('id', id);
+        if (error) { console.error(error); toast('No se pudo eliminar en la nube'); await loadPlansFromCloud(); }
+      }
+
+      function initPlansSync() {
+        if (SUPABASE_URL.includes('TU_PROYECTO') || SUPABASE_ANON_KEY.includes('TU_CLAVE') || !window.supabase) {
+          setSyncStatus('Modo local · sin conexión a Supabase', 'is-error');
+          return;
+        }
+        db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        loadPlansFromCloud();
+        db.channel('planes_2027_sync')
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'planes_2027' }, () => loadPlansFromCloud())
+          .subscribe(status => {
+            if (status === 'SUBSCRIBED') loadPlansFromCloud();
+            else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') setSyncStatus('Reconectando sincronización…', 'is-error');
+          });
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') loadPlansFromCloud();
+        });
+      }
+
       /* Render */
       function render() {
         document.getElementById('gratitude-content').innerHTML = state.gratitude.map(t => `<p>${esc(t)}</p>`).join('');
@@ -1164,11 +1250,7 @@
         const pb = document.getElementById('poem-save-btn');
         pb.classList.toggle('saved', state.poemSaved);
         pb.textContent = state.poemSaved ? 'Guardado en mi corazón 🩵' : 'Guardar estas palabras 🤍';
-        document.getElementById('checklist-list').innerHTML = state.plans.map((p, i) => `
-          <div class="check-row ${p.done?'done':''}"><input type="checkbox" ${p.done?'checked':''} data-pi="${i}" /><span>${esc(p.text)}</span><button type="button" class="check-del" data-di="${i}">✕</button></div>
-        `).join('');
-        document.querySelectorAll('[data-pi]').forEach(c => c.onchange = () => { state.plans[c.dataset.pi].done = c.checked; save(); render(); });
-        document.querySelectorAll('[data-di]').forEach(b => b.onclick = () => { state.plans.splice(b.dataset.di, 1); save(); render(); });
+        renderChecklist();
         document.getElementById('envelope-letter').innerHTML = state.envelope.map((t, i) => `<p class="letter-para ${i===0?'letter-head':i===state.envelope.length-1?'letter-sign':''}">${esc(t)}</p>`).join('');
         updateRead();
       }
@@ -1244,8 +1326,7 @@
       document.getElementById('add-plan-form').onsubmit = e => {
         e.preventDefault(); const inp = document.getElementById('new-plan-input');
         if (!inp.value.trim()) return;
-        state.plans.push({ id: 'p'+Date.now(), text: inp.value.trim(), done: false });
-        inp.value = ''; save(); render(); toast('Plan agregado');
+        const text = inp.value.trim(); inp.value = ''; addPlanShared(text, inp);
       };
       const envW = document.getElementById('envelope-wrap'), envB = document.getElementById('envelope-btn');
       const toggleEnv = () => { const o = envW.classList.toggle('open'); envB.textContent = o ? 'Cerrar sobre' : 'Abrir sobre ✉️'; if (o) burst(42); };
@@ -1286,6 +1367,7 @@
       });
 
       render(); renderPlayer(); countdown(); setInterval(countdown, 1000);
+      initPlansSync();
     })();
   </script>
 </body>
