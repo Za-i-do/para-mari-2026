@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>Para Mari · 31 · XII · 2026</title>
+  <title>Feliz Año Nuevo, Bonita ✨</title>
 
   <!-- Tipografías refinadas: Cormorant Garamond y Lora -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -418,7 +418,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      padding: clamp(20px, 4.5vw, 44px) clamp(14px, 3.8vw, 28px);
+      padding: clamp(20px, 4.5vw, 44px) clamp(14px, 3.8vw, 28px) 86px;
       gap: 18px;
       pointer-events: none;
       opacity: 0;
@@ -1201,6 +1201,255 @@
     }
 
     /* =====================================================================
+       MINI REPRODUCTOR LO-FI AMBIENTAL NOCTURNO
+    ===================================================================== */
+    .lofi-player {
+      position: fixed;
+      bottom: max(16px, env(safe-area-inset-bottom));
+      right: max(16px, env(safe-area-inset-right));
+      z-index: 45;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 12px 7px 8px;
+      border-radius: 999px;
+      background: rgba(8, 15, 32, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(233, 200, 130, 0.28);
+      box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.50),
+        inset 0 1px 0 rgba(255, 244, 214, 0.08);
+      transition:
+        border-color 0.4s ease,
+        box-shadow 0.4s ease,
+        background-color 0.4s ease;
+    }
+
+    .lofi-player.is-playing {
+      border-color: rgba(240, 207, 133, 0.48);
+      box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.52),
+        0 0 22px rgba(240, 207, 133, 0.16),
+        inset 0 1px 0 rgba(255, 244, 214, 0.14);
+    }
+
+    .lofi-play-btn {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(240, 207, 133, 0.42);
+      background: radial-gradient(
+        circle at 32% 28%,
+        rgba(247, 226, 173, 0.20) 0%,
+        rgba(207, 166, 87, 0.14) 100%
+      );
+      color: var(--gold-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .lofi-play-btn:hover,
+    .lofi-play-btn:focus-visible {
+      transform: scale(1.06);
+      border-color: rgba(240, 207, 133, 0.80);
+      background: rgba(240, 207, 133, 0.22);
+      outline: none;
+    }
+
+    .lofi-play-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .lofi-icon-pause {
+      display: none;
+    }
+
+    .lofi-player.is-playing .lofi-icon-play {
+      display: none;
+    }
+
+    .lofi-player.is-playing .lofi-icon-pause {
+      display: block;
+    }
+
+    .lofi-eq {
+      display: flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 14px;
+      width: 13px;
+      flex-shrink: 0;
+    }
+
+    .lofi-eq-bar {
+      width: 2.5px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--gold-bright);
+      opacity: 0.48;
+      transition: height 0.3s ease, opacity 0.3s ease;
+    }
+
+    .lofi-player.is-playing .lofi-eq-bar {
+      opacity: 0.95;
+      animation: eqBounce 1.15s ease-in-out infinite;
+    }
+
+    .lofi-player.is-playing .lofi-eq-bar:nth-child(2) {
+      animation-delay: 0.22s;
+      animation-duration: 0.95s;
+    }
+
+    .lofi-player.is-playing .lofi-eq-bar:nth-child(3) {
+      animation-delay: 0.44s;
+      animation-duration: 1.28s;
+    }
+
+    .lofi-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding-right: 2px;
+      user-select: none;
+    }
+
+    .lofi-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      line-height: 1.05;
+      color: var(--text-ivory);
+      white-space: nowrap;
+    }
+
+    .lofi-sub {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 0.65rem;
+      line-height: 1.2;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .lofi-vol-wrap {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .lofi-vol-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: rgba(245, 240, 230, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .lofi-vol-btn:hover,
+    .lofi-vol-btn:focus-visible {
+      color: var(--gold-bright);
+      background: rgba(240, 207, 133, 0.10);
+      outline: none;
+    }
+
+    .lofi-vol-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .lofi-icon-muted {
+      display: none;
+    }
+
+    .lofi-player.is-muted .lofi-icon-sound {
+      display: none;
+    }
+
+    .lofi-player.is-muted .lofi-icon-muted {
+      display: block;
+    }
+
+    .lofi-slider-box {
+      width: 0;
+      opacity: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      transition: width 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.25s ease;
+    }
+
+    .lofi-vol-wrap.is-open .lofi-slider-box {
+      width: 66px;
+      opacity: 1;
+      margin-right: 4px;
+    }
+
+    .lofi-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 62px;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(245, 240, 230, 0.22);
+      accent-color: var(--gold-bright);
+      cursor: pointer;
+      outline: none;
+    }
+
+    .lofi-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      box-shadow: 0 0 8px rgba(240, 207, 133, 0.55);
+      cursor: pointer;
+    }
+
+    .lofi-slider::-moz-range-thumb {
+      width: 11px;
+      height: 11px;
+      border: none;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      box-shadow: 0 0 8px rgba(240, 207, 133, 0.55);
+      cursor: pointer;
+    }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 13px; }
+    }
+
+    @media (max-width: 520px) {
+      .lofi-player {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        bottom: max(12px, env(safe-area-inset-bottom));
+        max-width: calc(100vw - 24px);
+      }
+
+      .letter-overlay {
+        padding-bottom: 92px;
+      }
+    }
+
+    /* =====================================================================
        PREFERS-REDUCED-MOTION
     ===================================================================== */
     @media (prefers-reduced-motion: reduce) {
@@ -1209,8 +1458,13 @@
       .envelope-hint,
       .divider-star,
       .play-button-circle,
-      .sparkle-glyph {
+      .sparkle-glyph,
+      .lofi-eq-bar {
         animation: none !important;
+      }
+
+      .lofi-player.is-playing .lofi-eq-bar {
+        height: 9px;
       }
 
       .envelope-stage,
@@ -1498,6 +1752,71 @@
         <figcaption class="memory-caption">Ese día en la pista ✦</figcaption>
       </figure>
     </div>
+
+    <!-- Mini reproductor flotante de música lo-fi ambiental -->
+    <aside class="lofi-player" id="lofiPlayer" aria-label="Reproductor de música lo-fi ambiental">
+      <button
+        type="button"
+        class="lofi-play-btn"
+        id="lofiPlayBtn"
+        aria-label="Reproducir música lo-fi"
+        aria-pressed="false"
+      >
+        <svg class="lofi-icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M7 4.8L19 12L7 19.2V4.8Z" />
+        </svg>
+        <svg class="lofi-icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <rect x="6.5" y="4.5" width="3.8" height="15" rx="1.2" />
+          <rect x="13.7" y="4.5" width="3.8" height="15" rx="1.2" />
+        </svg>
+      </button>
+
+      <div class="lofi-eq" aria-hidden="true">
+        <span class="lofi-eq-bar"></span>
+        <span class="lofi-eq-bar"></span>
+        <span class="lofi-eq-bar"></span>
+      </div>
+
+      <div class="lofi-info">
+        <span class="lofi-title">Noche estrellada</span>
+        <span class="lofi-sub">Lo-fi ambiental</span>
+      </div>
+
+      <div class="lofi-vol-wrap" id="lofiVolWrap">
+        <button
+          type="button"
+          class="lofi-vol-btn"
+          id="lofiVolBtn"
+          aria-label="Ajustar volumen"
+          aria-expanded="false"
+          aria-controls="lofiSliderBox"
+        >
+          <svg class="lofi-icon-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg class="lofi-icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+
+        <div class="lofi-slider-box" id="lofiSliderBox">
+          <input
+            type="range"
+            class="lofi-slider"
+            id="lofiVolume"
+            min="0"
+            max="1"
+            step="0.01"
+            value="0.42"
+            aria-label="Volumen del lo-fi"
+          />
+        </div>
+      </div>
+    </aside>
   </main>
 
   <script>
@@ -1841,6 +2160,11 @@
         isOpen = true;
         clearSequenceTimers();
 
+        // Iniciar música lo-fi suavemente al abrir el sobre si el usuario no la ha pausado manualmente
+        if (typeof startLofiIfAuto === 'function') {
+          startLofiIfAuto();
+        }
+
         envelopeBtn.setAttribute('aria-expanded', 'true');
         letterOverlay.setAttribute('aria-hidden', 'false');
         letterOverlay.scrollTop = 0;
@@ -1915,6 +2239,419 @@
 
       envelopeBtn.addEventListener('click', openLetter);
       refoldBtn.addEventListener('click', closeLetter);
+
+      /* =====================================================================
+         4.5 MOTOR DE AUDIO LO-FI AMBIENTAL NOCTURNO (100% AUTOCONTENIDO)
+      ===================================================================== */
+      // Si algún día quieres usar tu propio archivo MP3 (por ejemplo 'lofi.mp3'
+      // en la misma carpeta de GitHub), escríbelo aquí y el reproductor lo
+      // reproducirá en bucle automáticamente en lugar del sintetizador.
+      const CUSTOM_LOFI_SRC = '';
+
+      const lofiPlayerEl = document.getElementById('lofiPlayer');
+      const lofiPlayBtn = document.getElementById('lofiPlayBtn');
+      const lofiVolWrap = document.getElementById('lofiVolWrap');
+      const lofiVolBtn = document.getElementById('lofiVolBtn');
+      const lofiVolume = document.getElementById('lofiVolume');
+      const musicPlayLink = document.querySelector('.music-play-link');
+
+      let lofiPlaying = false;
+      let userManuallyPaused = false;
+      let targetVolume = parseFloat(lofiVolume ? lofiVolume.value : '0.42') || 0.42;
+
+      // Modo MP3 externo opcional
+      let customAudio = null;
+      if (CUSTOM_LOFI_SRC) {
+        customAudio = new Audio(CUSTOM_LOFI_SRC);
+        customAudio.loop = true;
+        customAudio.volume = targetVolume;
+      }
+
+      // Motor Web Audio API (Rhodes cálido + pad + caja de música + pulso + vinilo)
+      let audioCtx = null;
+      let masterGain = null;
+      let vinylSource = null;
+      let stepTimer = null;
+      let currentStep = 0;
+      let currentCycle = 0;
+
+      const TEMPO_BPM = 65;
+      const EIGHTH_SEC = (60 / TEMPO_BPM) / 2;
+
+      // Progresión nostálgica y serena en Do mayor:
+      // Ciclo 1: Fmaj7 -> Em7 -> Dm9 -> Cmaj9
+      // Ciclo 2: Bbmaj7 -> Am7 -> Gm7 -> Cmaj9
+      const progressions = [
+        [
+          { bass: 43.65, notes: [174.61, 220.00, 261.63, 329.63], melody: [523.25, 659.25, 783.99] },
+          { bass: 41.20, notes: [164.81, 196.00, 246.94, 293.66], melody: [493.88, 587.33, 659.25] },
+          { bass: 36.71, notes: [146.83, 174.61, 220.00, 261.63, 329.63], melody: [523.25, 659.25, 880.00] },
+          { bass: 32.70, notes: [130.81, 164.81, 196.00, 246.94, 293.66], melody: [587.33, 659.25, 783.99] }
+        ],
+        [
+          { bass: 58.27, notes: [116.54, 174.61, 220.00, 261.63], melody: [523.25, 587.33, 698.46] },
+          { bass: 55.00, notes: [110.00, 164.81, 196.00, 246.94], melody: [493.88, 659.25, 783.99] },
+          { bass: 49.00, notes: [196.00, 233.08, 293.66, 349.23], melody: [587.33, 698.46, 783.99] },
+          { bass: 32.70, notes: [130.81, 164.81, 196.00, 246.94, 293.66], melody: [523.25, 659.25, 783.99] }
+        ]
+      ];
+
+      function initAudioGraph() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return false;
+        audioCtx = new AudioContextClass();
+
+        // Cadena master: filtro pasa-bajos cálido -> compresor suave -> master gain
+        const masterLPF = audioCtx.createBiquadFilter();
+        masterLPF.type = 'lowpass';
+        masterLPF.frequency.value = 1550;
+        masterLPF.Q.value = 0.65;
+
+        const compressor = audioCtx.createDynamicsCompressor();
+        compressor.threshold.value = -18;
+        compressor.knee.value = 24;
+        compressor.ratio.value = 3;
+        compressor.attack.value = 0.02;
+        compressor.release.value = 0.25;
+
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.0001;
+
+        // Eco / delay cálido para sensación espacial nocturna
+        const delayNode = audioCtx.createDelay(1.0);
+        delayNode.delayTime.value = EIGHTH_SEC * 1.5;
+
+        const delayFilter = audioCtx.createBiquadFilter();
+        delayFilter.type = 'lowpass';
+        delayFilter.frequency.value = 1100;
+
+        const delayFeedback = audioCtx.createGain();
+        delayFeedback.gain.value = 0.30;
+
+        const delaySend = audioCtx.createGain();
+        delaySend.gain.value = 0.26;
+
+        masterLPF.connect(compressor);
+        masterLPF.connect(delaySend);
+        delaySend.connect(delayNode);
+        delayNode.connect(delayFilter);
+        delayFilter.connect(delayFeedback);
+        delayFeedback.connect(delayNode);
+        delayFilter.connect(compressor);
+
+        compressor.connect(masterGain);
+        masterGain.connect(audioCtx.destination);
+
+        // Guardamos referencia al bus de entrada
+        masterGain._bus = masterLPF;
+        return true;
+      }
+
+      function startVinylCrackle() {
+        if (!audioCtx || !masterGain || vinylSource) return;
+        const bufferSize = audioCtx.sampleRate * 3;
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+
+        // Ruido marrón/rosa muy suave con micro-pops esporádicos de vinilo
+        let lastOut = 0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          lastOut = (lastOut + 0.02 * white) / 1.02;
+          let sample = lastOut * 0.24;
+          if (Math.random() < 0.00028) {
+            sample += (Math.random() * 2 - 1) * 0.14;
+          }
+          data[i] = sample;
+        }
+
+        vinylSource = audioCtx.createBufferSource();
+        vinylSource.buffer = buffer;
+        vinylSource.loop = true;
+
+        const vinylFilter = audioCtx.createBiquadFilter();
+        vinylFilter.type = 'bandpass';
+        vinylFilter.frequency.value = 1350;
+        vinylFilter.Q.value = 0.6;
+
+        const vinylGain = audioCtx.createGain();
+        vinylGain.gain.value = 0.065;
+
+        vinylSource.connect(vinylFilter);
+        vinylFilter.connect(vinylGain);
+        vinylGain.connect(masterGain._bus);
+        vinylSource.start();
+      }
+
+      function playRhodesChord(notes, time, duration) {
+        notes.forEach((freq, idx) => {
+          const start = time + idx * (0.032 + Math.random() * 0.022);
+          const osc1 = audioCtx.createOscillator();
+          const osc2 = audioCtx.createOscillator();
+          const env = audioCtx.createGain();
+
+          osc1.type = 'sine';
+          osc1.frequency.setValueAtTime(freq, start);
+          osc1.detune.setValueAtTime((Math.random() - 0.5) * 6, start);
+
+          osc2.type = 'triangle';
+          osc2.frequency.setValueAtTime(freq, start);
+          osc2.detune.setValueAtTime((Math.random() - 0.5) * 10, start);
+
+          const triGain = audioCtx.createGain();
+          triGain.gain.value = 0.18;
+
+          env.gain.setValueAtTime(0.0001, start);
+          env.gain.linearRampToValueAtTime(0.095, start + 0.065);
+          env.gain.exponentialRampToValueAtTime(0.035, start + duration * 0.55);
+          env.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+
+          osc1.connect(env);
+          osc2.connect(triGain);
+          triGain.connect(env);
+          env.connect(masterGain._bus);
+
+          osc1.start(start);
+          osc2.start(start);
+          osc1.stop(start + duration + 0.08);
+          osc2.stop(start + duration + 0.08);
+        });
+      }
+
+      function playBassPad(freq, time, duration) {
+        const osc = audioCtx.createOscillator();
+        const env = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, time);
+
+        env.gain.setValueAtTime(0.0001, time);
+        env.gain.linearRampToValueAtTime(0.22, time + 0.14);
+        env.gain.exponentialRampToValueAtTime(0.08, time + duration * 0.72);
+        env.gain.exponentialRampToValueAtTime(0.0001, time + duration);
+
+        osc.connect(env);
+        env.connect(masterGain._bus);
+        osc.start(time);
+        osc.stop(time + duration + 0.08);
+      }
+
+      function playStarSparkle(freq, time) {
+        const osc = audioCtx.createOscillator();
+        const env = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, time);
+
+        env.gain.setValueAtTime(0.0001, time);
+        env.gain.linearRampToValueAtTime(0.042, time + 0.025);
+        env.gain.exponentialRampToValueAtTime(0.0001, time + 1.9);
+
+        osc.connect(env);
+        env.connect(masterGain._bus);
+        osc.start(time);
+        osc.stop(time + 2.0);
+      }
+
+      function playSoftKick(time) {
+        const osc = audioCtx.createOscillator();
+        const env = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(105, time);
+        osc.frequency.exponentialRampToValueAtTime(44, time + 0.12);
+
+        env.gain.setValueAtTime(0.0001, time);
+        env.gain.linearRampToValueAtTime(0.16, time + 0.012);
+        env.gain.exponentialRampToValueAtTime(0.0001, time + 0.24);
+
+        osc.connect(env);
+        env.connect(masterGain._bus);
+        osc.start(time);
+        osc.stop(time + 0.26);
+      }
+
+      function playSoftBrush(time) {
+        const len = Math.floor(audioCtx.sampleRate * 0.06);
+        const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) {
+          data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+        }
+        const src = audioCtx.createBufferSource();
+        src.buffer = buf;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 1800;
+        filter.Q.value = 1.2;
+
+        const env = audioCtx.createGain();
+        env.gain.setValueAtTime(0.032, time);
+        env.gain.exponentialRampToValueAtTime(0.0001, time + 0.06);
+
+        src.connect(filter);
+        filter.connect(env);
+        env.connect(masterGain._bus);
+        src.start(time);
+      }
+
+      function scheduleStep() {
+        if (!lofiPlaying || !audioCtx) return;
+        const now = audioCtx.currentTime + 0.04;
+        const chordDuration = EIGHTH_SEC * 8;
+        const chordIdx = Math.floor(currentStep / 8) % 4;
+        const beatInBar = currentStep % 8;
+        const prog = progressions[currentCycle % progressions.length];
+        const chord = prog[chordIdx];
+
+        // Acorde + bajo al inicio de cada compás
+        if (beatInBar === 0) {
+          playRhodesChord(chord.notes, now, chordDuration * 0.96);
+          playBassPad(chord.bass, now, chordDuration * 0.92);
+          playSoftKick(now);
+        }
+
+        // Bombo suave en tiempo secundario
+        if (beatInBar === 5) {
+          playSoftKick(now);
+        }
+
+        // Escobilla/aro súper suave en contratiempos
+        if (beatInBar === 2 || beatInBar === 6) {
+          playSoftBrush(now);
+        }
+
+        // Destellos espaciados de melodía tipo caja de música
+        if ((beatInBar === 3 || beatInBar === 7) && Math.random() > 0.35) {
+          const note = chord.melody[Math.floor(Math.random() * chord.melody.length)];
+          playStarSparkle(note, now);
+        }
+
+        currentStep = (currentStep + 1) % 32;
+        if (currentStep === 0) {
+          currentCycle += 1;
+        }
+      }
+
+      function updateLofiUI() {
+        if (lofiPlayerEl) {
+          lofiPlayerEl.classList.toggle('is-playing', lofiPlaying);
+          lofiPlayerEl.classList.toggle('is-muted', targetVolume <= 0.001);
+        }
+        if (lofiPlayBtn) {
+          lofiPlayBtn.setAttribute('aria-pressed', String(lofiPlaying));
+          lofiPlayBtn.setAttribute(
+            'aria-label',
+            lofiPlaying ? 'Pausar música lo-fi' : 'Reproducir música lo-fi'
+          );
+        }
+      }
+
+      function startLofi() {
+        if (lofiPlaying) return;
+        lofiPlaying = true;
+        updateLofiUI();
+
+        if (customAudio) {
+          customAudio.volume = targetVolume;
+          customAudio.play().catch(() => {
+            lofiPlaying = false;
+            updateLofiUI();
+          });
+          return;
+        }
+
+        if (!audioCtx && !initAudioGraph()) {
+          lofiPlaying = false;
+          updateLofiUI();
+          return;
+        }
+
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+
+        startVinylCrackle();
+        const now = audioCtx.currentTime;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(Math.max(masterGain.gain.value, 0.0001), now);
+        masterGain.gain.linearRampToValueAtTime(targetVolume, now + 1.2);
+
+        scheduleStep();
+        stepTimer = setInterval(scheduleStep, EIGHTH_SEC * 1000);
+      }
+
+      function pauseLofi() {
+        if (!lofiPlaying) return;
+        lofiPlaying = false;
+        updateLofiUI();
+
+        if (stepTimer) {
+          clearInterval(stepTimer);
+          stepTimer = null;
+        }
+
+        if (customAudio) {
+          customAudio.pause();
+          return;
+        }
+
+        if (audioCtx && masterGain) {
+          const now = audioCtx.currentTime;
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+          masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.4);
+        }
+      }
+
+      function startLofiIfAuto() {
+        if (!userManuallyPaused && !lofiPlaying) {
+          startLofi();
+        }
+      }
+
+      if (lofiPlayBtn) {
+        lofiPlayBtn.addEventListener('click', function () {
+          if (lofiPlaying) {
+            userManuallyPaused = true;
+            pauseLofi();
+          } else {
+            userManuallyPaused = false;
+            startLofi();
+          }
+        });
+      }
+
+      if (lofiVolBtn && lofiVolWrap) {
+        lofiVolBtn.addEventListener('click', function () {
+          const willOpen = !lofiVolWrap.classList.contains('is-open');
+          lofiVolWrap.classList.toggle('is-open', willOpen);
+          lofiVolBtn.setAttribute('aria-expanded', String(willOpen));
+        });
+      }
+
+      if (lofiVolume) {
+        lofiVolume.addEventListener('input', function () {
+          targetVolume = parseFloat(this.value) || 0;
+          if (customAudio) {
+            customAudio.volume = targetVolume;
+          } else if (audioCtx && masterGain && lofiPlaying) {
+            const now = audioCtx.currentTime;
+            masterGain.gain.cancelScheduledValues(now);
+            masterGain.gain.setTargetAtTime(Math.max(targetVolume, 0.0001), now, 0.05);
+          }
+          updateLofiUI();
+        });
+      }
+
+      // Pausar suavemente el lo-fi si Mari abre "Si Supieras" en YouTube
+      if (musicPlayLink) {
+        musicPlayLink.addEventListener('click', function () {
+          if (lofiPlaying) {
+            pauseLofi();
+          }
+        });
+      }
+
+      updateLofiUI();
 
       /* =====================================================================
          5. INICIALIZACIÓN INMEDIATA DEL CIELO
